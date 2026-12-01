@@ -43,7 +43,6 @@ if [ -z "$brewfile" ] || [ ! -f "$brewfile" ]; then
 fi
 
 grep -Fx 'cask "grok-build"' "$brewfile" >/dev/null
-grep -Fx 'cask "cursor-cli"' "$brewfile" >/dev/null
 grep -Fx 'cask "conductor"' "$brewfile" >/dev/null
 grep -Fx 'cask "time-out"' "$brewfile" >/dev/null
 grep -Fx 'cask "obs"' "$brewfile" >/dev/null
@@ -77,7 +76,7 @@ fi
 
 grep -Fx 'cask "microsoft-teams"' "$brewfile" >/dev/null
 grep -Fx 'cask "meetily"' "$brewfile" >/dev/null
-expected_casks=43
+expected_casks=42
 actual_casks="$(grep -c '^cask ' "$brewfile")"
 if [ "$actual_casks" -ne "$expected_casks" ]; then
     echo "expected $expected_casks casks, found $actual_casks" >&2
